@@ -76,6 +76,8 @@
     .hero-action { display: inline-flex; align-items: center; gap: 10px; margin-top: 24px; padding: 11px 17px; border: 1px solid var(--leaf-dark); border-radius: 4px; background: var(--leaf-dark); color: var(--white); text-decoration: none; font-size: 13px; transition: transform .2s, background .2s; }
     .hero-action:hover { transform: translateY(-2px); background: #264b37; }
     .hero-action svg { width: 16px; height: 16px; }
+    .hero-contact { display: inline-flex; align-items: center; justify-content: center; margin: 24px 0 0 8px; padding: 11px 17px; border: 1px solid var(--leaf-dark); border-radius: 4px; background: #fffdf566; color: var(--leaf-dark); font-size: 13px; cursor: pointer; transition: transform .2s, background .2s, color .2s; }
+    .hero-contact:hover { transform: translateY(-2px); background: var(--leaf-dark); color: var(--white); }
     .landscape { width: 100%; max-width: 670px; justify-self: end; align-self: end; margin-bottom: 0; z-index: 1; filter: drop-shadow(0 12px 8px #55765c24); }
     .sun { animation: sun-drift 5s ease-in-out infinite alternate; transform-origin: center; }
     .smoke { animation: puff 2s ease-out infinite; transform-origin: center; }
@@ -210,6 +212,7 @@
           <a class="hero-action" href="#route" id="startJourney">开始旅程
             <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 10h13M10 4l6 6-6 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </a>
+          <button class="hero-contact" id="contactButton" type="button">联系我</button>
         </div>
         <svg class="landscape" viewBox="0 0 680 320" role="img" aria-label="穿过山野与小河的红色小火车插画">
           <circle class="sun" cx="537" cy="66" r="34" fill="#e9b65c"/>
@@ -445,6 +448,29 @@
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => toast.classList.remove("show"), 2800);
     }
+    async function copyWeChatId() {
+      const weChatId = "Mini12023";
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(weChatId);
+        } else {
+          const copyField = document.createElement("textarea");
+          copyField.value = weChatId;
+          copyField.setAttribute("readonly", "");
+          copyField.style.position = "fixed";
+          copyField.style.opacity = "0";
+          document.body.append(copyField);
+          copyField.select();
+          const copied = document.execCommand("copy");
+          copyField.remove();
+          if (!copied) throw new Error("Clipboard copy failed");
+        }
+        showToast("已复制微信号");
+      } catch {
+        showToast(`复制失败，请手动复制微信号：${weChatId}`);
+      }
+    }
+    document.getElementById("contactButton").addEventListener("click", copyWeChatId);
     function syncMusicControl() {
       const isPlaying = !backgroundMusic.paused;
       musicToggle.setAttribute("aria-pressed", String(isPlaying));
