@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f1df">
+  <meta name="description" content="邓绮柔的个人简历与作品集">
+  <title>邓绮柔 · 沿途简历</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f6f1df;
+      --paper-deep: #ebe4ca;
+      --ink: #263d32;
+      --muted: #65756a;
+      --leaf: #517956;
+      --leaf-dark: #345b43;
+      --tomato: #bd5d48;
+      --sun: #e7ae4e;
+      --water: #82aeb0;
+      --line: #c8c6a9;
+      --white: #fffdf5;
+      --serif: "STKaiti", "KaiTi", "Songti SC", "Noto Serif CJK SC", serif;
+      --sans: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background-color: var(--paper);
+      background-image: radial-gradient(#8c8a6440 .65px, transparent .65px);
+      background-size: 7px 7px;
+      font-family: var(--sans);
+    }
+    button, a { font: inherit; }
+    button { color: inherit; }
+    .page { min-height: 100vh; overflow: hidden; }
+    .topbar {
+      height: 74px;
+      padding: 0 clamp(20px, 5vw, 76px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #c8c6a966;
+      background: #f6f1dfd9;
+      position: relative;
+      z-index: 3;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); }
+    .brand-mark { width: 35px; height: 35px; display: grid; place-items: center; border-radius: 50%; background: var(--leaf); color: var(--white); font-family: var(--serif); font-size: 20px; }
+    .brand-name { font-family: var(--serif); font-size: 20px; }
+    .top-note { font-size: 12px; color: var(--muted); letter-spacing: .08em; }
+    .hero {
+      min-height: 430px;
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(320px, .92fr) minmax(430px, 1.08fr);
+      align-items: center;
+      gap: 25px;
+      padding: 35px clamp(24px, 8vw, 120px) 25px;
+      background: #dce8d4;
+      isolation: isolate;
+    }
+    .hero::after { content: ""; position: absolute; inset: auto 0 0; height: 95px; background: #b6c89a; clip-path: polygon(0 60%, 14% 25%, 28% 48%, 44% 17%, 61% 45%, 77% 10%, 100% 43%, 100% 100%, 0 100%); z-index: -1; }
+    .hero-copy { max-width: 550px; padding-bottom: 46px; z-index: 1; }
+    .eyebrow { margin: 0 0 18px; color: var(--leaf-dark); font-size: 12px; letter-spacing: .16em; font-weight: 700; }
+    h1 { margin: 0; font: 500 clamp(42px, 6vw, 74px)/1.14 var(--serif); letter-spacing: 0; }
+    .hero-copy p { margin: 20px 0 0; max-width: 400px; color: #485e50; font: 18px/1.8 var(--serif); }
+    .hero-action { display: inline-flex; align-items: center; gap: 10px; margin-top: 24px; padding: 11px 17px; border: 1px solid var(--leaf-dark); border-radius: 4px; background: var(--leaf-dark); color: var(--white); text-decoration: none; font-size: 13px; transition: transform .2s, background .2s; }
+    .hero-action:hover { transform: translateY(-2px); background: #264b37; }
+    .hero-action svg { width: 16px; height: 16px; }
+    .landscape { width: 100%; max-width: 670px; justify-self: end; align-self: end; margin-bottom: 0; z-index: 1; filter: drop-shadow(0 12px 8px #55765c24); }
+    .sun { animation: sun-drift 5s ease-in-out infinite alternate; transform-origin: center; }
+    .smoke { animation: puff 2s ease-out infinite; transform-origin: center; }
+    .smoke:nth-of-type(2) { animation-delay: .6s; }
+    @keyframes sun-drift { to { transform: translateY(-6px); } }
+    @keyframes puff { 0% { opacity: .7; transform: translateY(3px) scale(.8); } 100% { opacity: 0; transform: translateY(-12px) scale(1.2); } }
+    .route-section { padding: 29px clamp(18px, 5vw, 76px) 48px; }
+    .route-heading { max-width: 1170px; margin: auto; display: flex; justify-content: space-between; align-items: end; gap: 18px; }
+    .route-heading h2 { margin: 0; font: 500 25px var(--serif); }
+    .route-heading p { margin: 7px 0 0; color: var(--muted); font-size: 12px; }
+    .route-count { color: var(--leaf-dark); font: 14px var(--serif); white-space: nowrap; }
+    .route-controls { max-width: 1170px; margin: 20px auto 0; display: flex; align-items: center; gap: 12px; }
+    .round-control { flex: 0 0 38px; width: 38px; height: 38px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 50%; background: var(--white); cursor: pointer; transition: background .2s, color .2s; }
+    .round-control:hover { background: var(--leaf-dark); color: white; }
+    .round-control:disabled { opacity: .4; cursor: default; }
+    .round-control svg { width: 17px; height: 17px; }
+    .rail-wrap { flex: 1; position: relative; height: 74px; display: flex; align-items: center; }
+    .rail-line { position: absolute; height: 3px; left: 3%; right: 3%; top: 43px; background: repeating-linear-gradient(90deg, #8b8467 0 14px, transparent 14px 20px); }
+    .rail-line::after { content: ""; position: absolute; top: 10px; left: 0; right: 0; height: 6px; background: repeating-linear-gradient(90deg, #9b9272 0 2px, transparent 2px 20px); opacity: .65; }
+    .stations { width: 100%; height: 74px; display: grid; grid-template-columns: repeat(4, 1fr); align-items: start; position: relative; z-index: 1; }
+    .station-tab { position: relative; justify-self: center; min-width: 72px; border: 0; padding: 0; background: transparent; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 5px; }
+    .station-dot { width: 16px; height: 16px; margin-top: 35px; border: 3px solid var(--paper); border-radius: 50%; background: #9c9b7a; box-shadow: 0 0 0 1px #8d8a69; transition: transform .2s, background .2s; }
+    .station-tab[aria-current="step"] .station-dot { transform: scale(1.25); background: var(--tomato); box-shadow: 0 0 0 2px var(--white), 0 0 0 3px var(--tomato); }
+    .station-label { position: absolute; top: 0; font-size: 12px; color: var(--muted); white-space: nowrap; }
+    .station-tab[aria-current="step"] .station-label { color: var(--tomato); font-weight: 700; }
+    .train-marker { position: absolute; z-index: 2; left: 3%; top: 5px; width: 54px; height: 36px; transform: translateX(-50%); transition: left .5s cubic-bezier(.2,.8,.2,1); pointer-events: none; }
+    .train-marker svg { width: 100%; height: 100%; overflow: visible; }
+    .route-track {
+      max-width: 1170px;
+      margin: 13px auto 0;
+      display: grid;
+      grid-auto-columns: minmax(260px, 1fr);
+      grid-auto-flow: column;
+      gap: 18px;
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: thin;
+      scrollbar-color: #9ca47b transparent;
+      padding: 4px 2px 17px;
+    }
+    .station-card { scroll-snap-align: center; min-height: 220px; position: relative; text-align: left; border: 1px solid #c7c7a8; border-radius: 5px; background: #fffdf1; padding: 23px 23px 19px; cursor: pointer; overflow: hidden; transition: transform .24s, box-shadow .24s, border-color .24s; }
+    .station-card:hover, .station-card:focus-visible { transform: translateY(-4px); border-color: var(--leaf); box-shadow: 0 8px 18px #364d3518; outline: none; }
+    .station-card::after { content: ""; position: absolute; width: 96px; height: 96px; right: -14px; bottom: -27px; border-radius: 50%; background: #dfe8cf; opacity: .75; }
+    .station-card:nth-child(2)::after { background: #f3dfb2; }
+    .station-card:nth-child(3)::after { background: #d3e4df; }
+    .station-card:nth-child(4)::after { background: #efd4c5; }
+    .card-index { color: var(--tomato); font: 14px var(--serif); }
+    .station-card h3 { margin: 9px 0 11px; font: 500 24px var(--serif); }
+    .station-card p { margin: 0; max-width: 250px; color: var(--muted); font-size: 13px; line-height: 1.8; }
+    .card-foot { position: absolute; left: 23px; bottom: 18px; z-index: 1; color: var(--leaf-dark); font-size: 12px; }
+    .card-foot span { margin-left: 6px; font-size: 16px; }
+    .portfolio-shortcuts { position: relative; z-index: 2; display: flex; gap: 7px; margin-top: 12px; }
+    .portfolio-link { border: 1px solid #b9bd9f; border-radius: 3px; background: #fffdf5; padding: 6px 9px; color: var(--leaf-dark); font-size: 11px; cursor: pointer; }
+    .portfolio-link:hover { background: var(--leaf-dark); color: white; }
+    .footnote { max-width: 1170px; margin: 8px auto 0; display: flex; justify-content: space-between; align-items: center; color: #7a806d; font-size: 11px; }
+    .footnote span:last-child { font-family: var(--serif); font-size: 13px; }
+    .detail-view { position: fixed; inset: 0; z-index: 10; overflow-y: auto; background-color: var(--paper); background-image: radial-gradient(#8c8a6440 .65px, transparent .65px); background-size: 7px 7px; animation: reveal .32s ease both; }
+    @keyframes reveal { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+    .detail-top { position: sticky; top: 0; display: flex; align-items: center; justify-content: space-between; height: 68px; padding: 0 clamp(20px, 6vw, 86px); border-bottom: 1px solid #c8c6a966; background: #f6f1dfed; backdrop-filter: blur(8px); z-index: 1; }
+    .back-button { display: inline-flex; align-items: center; gap: 9px; border: 0; background: transparent; padding: 8px 0; cursor: pointer; color: var(--leaf-dark); font-size: 14px; }
+    .back-button svg { width: 19px; height: 19px; }
+    .detail-station { color: var(--muted); font: 13px var(--serif); }
+    .detail-content { max-width: 850px; margin: 0 auto; padding: clamp(42px, 8vh, 85px) 24px 80px; }
+    .detail-kicker { color: var(--tomato); font-size: 12px; letter-spacing: .15em; }
+    .detail-content h2 { margin: 13px 0 17px; font: 500 clamp(36px, 6vw, 58px)/1.2 var(--serif); }
+    .detail-lead { max-width: 620px; color: var(--muted); font: 18px/1.9 var(--serif); }
+    .detail-divider { width: 54px; height: 3px; background: var(--sun); margin: 35px 0; }
+    .detail-items { display: grid; gap: 16px; }
+    .detail-item { padding: 20px 0 22px; border-bottom: 1px solid #c8c6a999; }
+    .detail-item h3 { margin: 0 0 9px; font: 500 21px var(--serif); }
+    .detail-item p { margin: 0; color: #526357; font-size: 14px; line-height: 1.95; white-space: pre-line; }
+    .detail-meta { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 12px; color: #81816b; font-size: 12px; }
+    .detail-links { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 15px; }
+    .detail-links a, .detail-links button { display: inline-flex; align-items: center; gap: 7px; border: 1px solid var(--leaf); border-radius: 3px; padding: 9px 13px; background: transparent; color: var(--leaf-dark); text-decoration: none; font-size: 12px; cursor: pointer; }
+    .detail-links a:hover, .detail-links button:hover { background: var(--leaf-dark); color: white; }
+    .portfolio-player { display: block; width: 100%; aspect-ratio: 16 / 9; margin-top: 15px; border: 0; background: #17231d; }
+    .toast { position: fixed; z-index: 20; left: 50%; bottom: 24px; transform: translate(-50%, 12px); padding: 11px 16px; border-radius: 4px; background: var(--ink); color: white; font-size: 12px; opacity: 0; pointer-events: none; transition: .2s; }
+    .toast.show { transform: translate(-50%, 0); opacity: 1; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+    @media (min-width: 900px) { .route-track { grid-auto-columns: calc((100% - 54px) / 4); overflow-x: visible; } }
+    @media (max-width: 760px) {
+      .topbar { height: 62px; }
+      .top-note { font-size: 10px; }
+      .hero { min-height: unset; grid-template-columns: 1fr; gap: 0; padding: 56px 27px 0; }
+      .hero-copy { padding: 0 0 15px; }
+      .hero-copy p { font-size: 16px; }
+      .landscape { width: 105%; margin: -4px -3% -1px 0; }
+      .route-section { padding: 27px 17px 35px; }
+      .route-heading h2 { font-size: 22px; }
+      .route-heading p { max-width: 220px; line-height: 1.6; }
+      .route-count { font-size: 12px; }
+      .route-controls { gap: 5px; }
+      .round-control { flex-basis: 31px; width: 31px; height: 31px; }
+      .rail-wrap { height: 67px; }
+      .stations { height: 67px; }
+      .rail-line { top: 39px; }
+      .station-dot { margin-top: 32px; }
+      .station-label { font-size: 10px; }
+      .train-marker { top: 4px; width: 44px; height: 31px; }
+      .route-track { grid-auto-columns: minmax(78vw, 1fr); gap: 11px; margin-top: 5px; }
+      .station-card { min-height: 200px; padding: 19px; }
+      .station-card h3 { font-size: 22px; }
+      .footnote { font-size: 10px; }
+      .detail-top { height: 60px; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <div class="page" id="homeView">
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="返回首页">
+        <span class="brand-mark">邓</span><span class="brand-name">邓绮柔</span>
+      </a>
+      <span class="top-note">个人简历 · 作品集</span>
+    </header>
+    <main id="top">
+      <section class="hero" aria-labelledby="heroTitle">
+        <div class="hero-copy">
+          <p class="eyebrow">A LITTLE JOURNEY THROUGH MY WORK</p>
+          <h1 id="heroTitle">你好，我是<br>邓绮柔。</h1>
+          <p>沿着一段慢慢开动的轨道，认识我的学习经历、实践与创作。</p>
+          <a class="hero-action" href="#route" id="startJourney">开始旅程
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 10h13M10 4l6 6-6 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+        <svg class="landscape" viewBox="0 0 680 320" role="img" aria-label="穿过山野与小河的红色小火车插画">
+          <circle class="sun" cx="537" cy="66" r="34" fill="#e9b65c"/>
+          <path d="M0 193Q73 104 158 171T321 155Q390 92 481 163T680 137V320H0Z" fill="#9caf7b"/>
+          <path d="M0 222Q94 161 183 204T366 187Q475 126 570 197T680 178V320H0Z" fill="#78966e"/>
+          <path d="M0 272Q103 218 212 261T413 243Q533 194 680 247V320H0Z" fill="#577e60"/>
+          <path d="M440 235q42-27 79-2t68 8q28-3 53-19v38q-42 17-76 6t-69-7q-31 6-55 18Z" fill="#90bdba" opacity=".9"/>
+          <path d="M0 291q164-36 327-4t353-8" fill="none" stroke="#554e40" stroke-width="6"/>
+          <path d="M0 301q164-36 327-4t353-8" fill="none" stroke="#d7cba4" stroke-width="2" stroke-dasharray="3 12"/>
+          <g transform="translate(230 174)">
+            <path d="M28 52h205v52H28z" fill="#bd5d48" stroke="#713f35" stroke-width="3"/>
+            <path d="M42 25h86l26 27H42z" fill="#d47958" stroke="#713f35" stroke-width="3"/>
+            <path d="M55 32h28v18H55zM91 32h28v18H91z" fill="#e7c982" stroke="#713f35" stroke-width="2"/>
+            <path d="M168 21h38v31h-38z" fill="#d47958" stroke="#713f35" stroke-width="3"/>
+            <path d="M177 5h20v16h-20z" fill="#574e3b"/>
+            <path d="M173 3q8-11 0-19M190 0q8-11 0-19" fill="none" stroke="#fffdf5" stroke-width="5" stroke-linecap="round" opacity=".7" class="smoke"/>
+            <path d="M208 52h20q15 0 15 15v20h-35z" fill="#e7ae4e" stroke="#713f35" stroke-width="3"/>
+            <circle cx="70" cy="108" r="15" fill="#39463a" stroke="#e9dfc5" stroke-width="5"/><circle cx="188" cy="108" r="15" fill="#39463a" stroke="#e9dfc5" stroke-width="5"/>
+            <path d="M38 104h187" stroke="#4b483b" stroke-width="5"/>
+            <circle cx="231" cy="74" r="4" fill="#fff1bb"/>
+          </g>
+          <g fill="#f2cf79"><circle cx="73" cy="234" r="4"/><circle cx="93" cy="217" r="3"/><circle cx="143" cy="258" r="4"/><circle cx="604" cy="221" r="4"/><circle cx="625" cy="210" r="3"/></g>
+          <g fill="#496b50"><path d="M95 185q-7-27 0-47 8 20 2 47Z"/><path d="M106 188q-5-21 7-35 3 19-4 36Z"/><path d="M563 194q-8-28 1-47 7 19 1 47Z"/><path d="M578 195q-3-21 10-34 2 19-6 35Z"/></g>
+        </svg>
+      </section>
+      <section class="route-section" id="route" aria-labelledby="routeTitle">
+        <div class="route-heading">
+          <div><h2 id="routeTitle">沿途停靠</h2><p>选择一站，翻开这一段故事。</p></div>
+          <div class="route-count" id="routeCount">01 / 04</div>
+        </div>
+        <div class="route-controls" aria-label="旅程导航">
+          <button class="round-control" id="prevStation" aria-label="上一站" title="上一站"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M12.5 4 6.5 10l6 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="rail-wrap">
+            <div class="rail-line" aria-hidden="true"></div>
+            <div class="train-marker" id="trainMarker" aria-hidden="true">
+              <svg viewBox="0 0 64 42"><path d="M7 16h39q8 0 8 8v9H7z" fill="#bd5d48" stroke="#6e4738" stroke-width="2"/><path d="M12 9h19l9 7H12z" fill="#d57c58" stroke="#6e4738" stroke-width="2"/><path d="M16 11h7v4h-7zM27 11h5l5 4h-10z" fill="#f4d38a"/><circle cx="18" cy="35" r="5" fill="#34483c" stroke="#f3e7c9" stroke-width="2"/><circle cx="45" cy="35" r="5" fill="#34483c" stroke="#f3e7c9" stroke-width="2"/><path d="M53 24h6q3 0 3 4v5h-9z" fill="#e4ab4e" stroke="#6e4738" stroke-width="1.5"/><path d="M4 33h55" stroke="#5d5746" stroke-width="2"/></svg>
+            </div>
+            <div class="stations" id="stationTabs" role="tablist" aria-label="简历内容站点"></div>
+          </div>
+          <button class="round-control" id="nextStation" aria-label="下一站" title="下一站"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m7.5 4 6 6-6 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+        <div class="route-track" id="routeTrack" aria-label="简历内容横向浏览"></div>
+        <div class="footnote"><span>沿着轨道左右滑动，继续旅程</span><span>下一站，也许有新的风景。</span></div>
+      </section>
+    </main>
+  </div>
+  <section class="detail-view" id="detailView" hidden aria-modal="true" role="dialog" aria-labelledby="detailTitle">
+    <header class="detail-top">
+      <button class="back-button" id="backButton"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M12.5 4 6.5 10l6 6M7 10h10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>返回旅程</button>
+      <span class="detail-station" id="detailStation"></span>
+    </header>
+    <main class="detail-content">
+      <span class="detail-kicker" id="detailKicker"></span>
+      <h2 id="detailTitle"></h2>
+      <p class="detail-lead" id="detailLead"></p>
+      <div class="detail-divider"></div>
+      <div class="detail-items" id="detailItems"></div>
+    </main>
+  </section>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script>
+    // Resume and portfolio details transcribed from the supplied PDFs.
+    const journey = [
+      {
+        id: "education", title: "学历信息", short: "从广播电视编导走向艺术、科技与商业的交汇处。", intro: "从影视制作训练出发，继续探索艺术表达与商业实践之间的连接。",
+        items: [
+          { title: "艺术科技与商业 · 硕士", organization: "香港岭南大学", period: "2026.08 — 2027.06（预计）", description: "现阶段硕士学习，关注艺术、科技与商业的交叉实践。" },
+          { title: "广播电视编导 · 本科", organization: "西南石油大学", period: "2021.09 — 2026.06", description: "系统学习影视制作理论与实践，积累导演、剧本创作及新媒体内容制作经验。\n荣誉：华迪杯计算机设计大赛三等奖；全国大学生数字媒体科技作品及创意竞赛国家级三等奖、省级二等奖；《决定性瞬间》纪实摄影项目主创，作品获摄影组二等奖、三等奖。" },
+          { title: "技能与语言", organization: "内容制作 · 数据分析 · 协作", period: "IELTS 6.0", description: "剪映、DaVinci Resolve、Premiere Pro、Github、Excel、PowerPoint。求职方向：商务 BD（优先）、影视制片、新媒体运营。" }
+        ]
+      },
+      {
+        id: "internship", title: "实习经历", short: "在电视与融媒体现场，把内容、团队和节奏串联起来。", intro: "参与商务协作、节目宣发和现场执行，也负责把创意落到流程与成果。",
+        items: [
+          { title: "新媒体运营", organization: "上海电视台（SMG）融媒体中心", period: "2025.08 — 2025.10", description: "独立运营东方卫视综艺视频号、抖音、小红书等平台，为《闪闪的儿科医生3》《一饭封神》等节目剪辑宣传内容并撰写文案，累计产出短视频 600 余条、文案 300 余条，单条抖音最高阅读量达百万。\n独立经手 2 份团队商务合同，参与需求沟通、招标跟进及交付校对，涉及金额约 50 万元；监测用户数据并优化内容，5 条以上内容互动量破万，参与线上活动总参与人次破万。\n搭建实习生工作 SOP，协调 2–3 个项目并行宣发；参与东方卫视 2025 中秋晚会宣发，项目累计阅读量 8.1 亿（同比增长 25%），微博互动 1,185.6 万，抖音播放 7,300 万以上。" },
+          { title: "《乐在其中》宣传组实习生", organization: "湖南卫视", period: "2024.07 — 2024.08", description: "梳理历年音乐综艺商务植入信息，支持节目招商；直播现场核对 5 个品牌的植入安排与艺人口播。独立剪辑宣传片、广告片并撰写文案，累计输出成片 3 条，参与前期及现场拍摄、筛选素材。" },
+          { title: "《去湘当有味的地方2》执行导演组实习生", organization: "湖南卫视", period: "2024.06 — 2024.07", description: "参与节目创意构思并提出 6 个可执行方案；独立负责一个拍摄站点，统筹约 200 人现场执行团队，对接 NPC 与 4 位出镜人员及艺人，安排动线、台本流程、场景和道具。参与内容包括益阳南县篇、邵阳南山篇。" }
+        ]
+      },
+      {
+        id: "projects", title: "项目经历", short: "从纪录片、短片到数据研究，持续尝试不同的叙事方法。", intro: "既在片场组织叙事，也通过数据研究观察大众议题。",
+        items: [
+          { title: "EcoProof 产品及品牌设计", organization: "硕士课程项目", period: "2026", description: "聚焦未来趋势，当环保进入证据时代，品牌该如何自处。", url: "https://www.kdocs.cn/l/cqY8aADp96xj?f=301", linkLabel: "查看展示" },
+          { title: "微博“小镇青年”话题数据研究", organization: "课程项目 · 4 人团队组长", period: "2025.03", description: "统筹数据采集、分析与报告撰写，研究 2013.02—2025.03 的微博讨论。结合 LDA 主题模型、词频和情绪分析，归纳创业、电影、县城发展、消费四类主题，制作 26 组可视化图表并独立撰写研究报告。", url: "https://www.kdocs.cn/l/cpTLdjeXGuqw?f=301", linkLabel: "查看报告" },
+          { title: "《朝圣》", organization: "短片 · 导演、编剧", period: "2025.08 · 片长 8 分 52 秒", description: "围绕一次从“虚假徒步”走向真实旅程的川西高原故事，完成短片导演与编剧工作。", url: "https://youtu.be/RTl8vMJb4sA", linkLabel: "观看短片" },
+          { title: "纪实摄影项目《决定性瞬间》", organization: "校级重点项目 · 主创", period: "本科期间", description: "参与纪实摄影创作，作品获摄影组二等奖、三等奖。" }
+        ]
+      },
+      {
+        id: "portfolio", title: "作品集", short: "短片、节目内容与学生时期作品，沿着链接继续观看。", intro: "点击按钮可打开个人完整作品，以及公开发布的短片和新媒体作品。",
+        items: [
+          { title: "个人作品集网站", organization: "作品总览", description: "新媒体运营合集", url: "https://www.kdocs.cn/l/cpnaFk7g3c0C?f=301", linkLabel: "浏览作品集" },
+          { title: "《朝圣》", organization: "短片 · 导演、编剧", period: "2025", description: "一段从策划直播到踏上真实旅程的川西高原故事。", url: "https://youtu.be/RTl8vMJb4sA", linkLabel: "观看短片" },
+          { title: "《竹编情》", organization: "学生时期作品 · AIGC 音乐视频 · 规划、音乐创作", period: "2024.10 · 片长 2 分 28 秒", description: "以动画呈现传统竹编工艺的历史演变，以及竹文化融入日常生活的方式。", url: "https://www.bilibili.com/zh-Hans/video/BV1pt19zXEHV/?share_source=copy_web&vd_source=dccd71f44574bb71077badacc1e77e60", linkLabel: "观看短片" },
+          { title: "《古韵新声》", organization: "本科毕设 · 纪录片 · 策划、摄影指导", period: "2023.09 · 片长 9 分 33 秒", description: "记录古琴演奏者的日常、授课与演出，介绍古琴演奏方法。", url: "https://www.bilibili.com/zh-Hans/video/BV1ic19z3EsR/?share_source=copy_web&vd_source=dccd71f44574bb71077badacc1e77e60", linkLabel: "观看短片" },
+          { title: "学生时期作品合集", organization: "学生时期作品", period: "百度网盘 · 提取码 9REr", description: "学生时期完成的作品合集。", url: "https://pan.baidu.com/s/1nuUVFQOMgu-CDrtlOAltOQ?pwd=9REr", linkLabel: "打开作品合集" },
+          { title: "东方卫视·《闪闪的儿科医生3》短视频", organization: "新媒体内容 · 抖音", period: "SMG 实习作品", description: "节目卡段", url: "https://v.douyin.com/gjoDjoRuXag/", linkLabel: "打开抖音作品" },
+          { title: "东方卫视·《一饭封神》短视频", organization: "新媒体内容 · 抖音", period: "SMG 实习作品", description: "节目卡段", url: "https://v.douyin.com/WWBUDaR56CI/", linkLabel: "打开抖音作品" },
+          { title: "东方卫视2025年中秋晚会公众号文章", organization: "东方卫视实习项目", period: "微信公众号", description: "图文内容", url: "https://mp.weixin.qq.com/s/_Lvzqf4aQ_vwgAQhWOoT8w", linkLabel: "阅读公众号文章" },
+          { title: "《乐在其中》", organization: "湖南卫视实习项目", period: "芒果TV", description: "节目正片", url: "https://www.mgtv.com/b/672359/21532032.html?fpa=se&lastp=so_result", linkLabel: "查看原片" },
+          { title: "《去湘当有味的地方2》", organization: "湖南卫视实习项目", period: "芒果TV", description: "节目正片", url: "https://www.mgtv.com/b/685005/21716277.html?fpa=se&lastp=so_result", linkLabel: "查看原片" }
+        ]
+      }
+    ];
+    const tabs = document.getElementById("stationTabs");
+    const track = document.getElementById("routeTrack");
+    const train = document.getElementById("trainMarker");
+    const routeCount = document.getElementById("routeCount");
+    const detailView = document.getElementById("detailView");
+    const homeView = document.getElementById("homeView");
+    const toast = document.getElementById("toast");
+    let activeIndex = 0;
+    let toastTimer;
+    let previousFocus;
+
+    journey.forEach((station, index) => {
+      const tab = document.createElement("button");
+      tab.className = "station-tab";
+      tab.type = "button";
+      tab.setAttribute("role", "tab");
+      tab.setAttribute("aria-controls", `station-${station.id}`);
+      tab.innerHTML = `<span class="station-label">${station.title}</span><span class="station-dot" aria-hidden="true"></span>`;
+      tab.addEventListener("click", () => setStation(index, true));
+      tabs.append(tab);
+
+      const card = document.createElement("article");
+      card.className = "station-card";
+      card.id = `station-${station.id}`;
+      card.tabIndex = 0;
+      card.setAttribute("role", "button");
+      card.setAttribute("aria-label", `打开${station.title}详情`);
+      card.innerHTML = `<span class="card-index">STOP ${String(index + 1).padStart(2, "0")}</span><h3>${station.title}</h3><p>${station.short}</p><span class="card-foot">打开这一站 <span aria-hidden="true">↗</span></span>`;
+      card.addEventListener("click", () => openDetail(index));
+      card.addEventListener("keydown", event => {
+        if (event.key === "Enter" || event.key === " ") { event.preventDefault(); openDetail(index); }
+      });
+      track.append(card);
+    });
+
+    function setStation(index, scrollCard) {
+      activeIndex = Math.max(0, Math.min(journey.length - 1, index));
+      [...tabs.children].forEach((tab, tabIndex) => {
+        if (tabIndex === activeIndex) tab.setAttribute("aria-current", "step");
+        else tab.removeAttribute("aria-current");
+      });
+      const percent = journey.length === 1 ? 3 : 3 + activeIndex * 94 / (journey.length - 1);
+      train.style.left = `${percent}%`;
+      routeCount.textContent = `${String(activeIndex + 1).padStart(2, "0")} / ${String(journey.length).padStart(2, "0")}`;
+      document.getElementById("prevStation").disabled = activeIndex === 0;
+      document.getElementById("nextStation").disabled = activeIndex === journey.length - 1;
+      if (scrollCard) track.children[activeIndex].scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
+    }
+    document.getElementById("prevStation").addEventListener("click", () => setStation(activeIndex - 1, true));
+    document.getElementById("nextStation").addEventListener("click", () => setStation(activeIndex + 1, true));
+    track.addEventListener("scroll", () => {
+      if (window.innerWidth >= 900 || !detailView.hidden) return;
+      const center = track.scrollLeft + track.clientWidth / 2;
+      let closest = 0;
+      let distance = Infinity;
+      [...track.children].forEach((card, index) => {
+        const cardCenter = card.offsetLeft + card.offsetWidth / 2;
+        if (Math.abs(cardCenter - center) < distance) { distance = Math.abs(cardCenter - center); closest = index; }
+      });
+      if (closest !== activeIndex) setStation(closest, false);
+    }, { passive: true });
+
+    function openDetail(index) {
+      const station = journey[index];
+      previousFocus = document.activeElement;
+      setStation(index, false);
+      document.getElementById("detailKicker").textContent = `JOURNEY · ${String(index + 1).padStart(2, "0")}`;
+      document.getElementById("detailTitle").textContent = station.title;
+      document.getElementById("detailLead").textContent = station.intro;
+      document.getElementById("detailStation").textContent = `第 ${String(index + 1).padStart(2, "0")} 站 · ${station.title}`;
+      const items = document.getElementById("detailItems");
+      items.replaceChildren();
+      station.items.forEach(item => {
+        const entry = document.createElement("article");
+        entry.className = "detail-item";
+        const title = document.createElement("h3");
+        title.textContent = item.title;
+        const description = document.createElement("p");
+        description.textContent = item.description;
+        const meta = document.createElement("div");
+        meta.className = "detail-meta";
+        [item.organization, item.period].filter(Boolean).forEach(value => {
+          const span = document.createElement("span"); span.textContent = value; meta.append(span);
+        });
+        entry.append(title, meta, description);
+        if (item.url || station.id === "portfolio") {
+          const links = document.createElement("div"); links.className = "detail-links";
+          const link = document.createElement(item.embedSrc ? "button" : "a"); link.textContent = item.linkLabel || "查看作品";
+          if (item.embedSrc) {
+            link.type = "button";
+            link.addEventListener("click", () => {
+              if (entry.querySelector("iframe")) return;
+              const player = document.createElement("iframe");
+              player.className = "portfolio-player";
+              player.src = item.embedSrc;
+              player.title = `${item.title} 视频播放器`;
+              player.setAttribute("scrolling", "no");
+              player.setAttribute("allowfullscreen", "true");
+              player.setAttribute("allow", "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share");
+              entry.append(player);
+              player.scrollIntoView({ behavior: "smooth", block: "nearest" });
+            });
+          }
+          else if (item.url) { link.href = item.url; link.target = "_blank"; link.rel = "noopener noreferrer"; }
+          else { link.href = "#"; link.addEventListener("click", event => { event.preventDefault(); showToast("作品链接待补充：在页面脚本中填写该作品的 URL。"); }); }
+          links.append(link); entry.append(links);
+        }
+        items.append(entry);
+      });
+      detailView.hidden = false;
+      homeView.inert = true;
+      document.body.style.overflow = "hidden";
+      document.getElementById("backButton").focus();
+    }
+    function closeDetail() {
+      detailView.hidden = true;
+      homeView.inert = false;
+      document.body.style.overflow = "";
+      if (previousFocus && typeof previousFocus.focus === "function") previousFocus.focus();
+    }
+    document.getElementById("backButton").addEventListener("click", closeDetail);
+    document.addEventListener("keydown", event => { if (event.key === "Escape" && !detailView.hidden) closeDetail(); });
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 2800);
+    }
+    setStation(0, false);
+  </script>
+</body>
+</html>
