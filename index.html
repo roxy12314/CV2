@@ -50,7 +50,13 @@
     .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); }
     .brand-mark { width: 35px; height: 35px; display: grid; place-items: center; border-radius: 50%; background: var(--leaf); color: var(--white); font-family: var(--serif); font-size: 20px; }
     .brand-name { font-family: var(--serif); font-size: 20px; }
-    .top-note { font-size: 12px; color: var(--muted); letter-spacing: .08em; }
+    .music-widget { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+    .music-toggle { width: 30px; height: 30px; display: grid; place-items: center; padding: 0; border: 1px solid var(--leaf); border-radius: 50%; background: var(--white); color: var(--leaf-dark); cursor: pointer; transition: background .2s, color .2s, transform .2s; }
+    .music-toggle:hover { transform: translateY(-1px); background: var(--leaf-dark); color: var(--white); }
+    .music-toggle svg { width: 14px; height: 14px; }
+    .music-toggle .pause-icon, .music-toggle[aria-pressed="true"] .play-icon { display: none; }
+    .music-toggle[aria-pressed="true"] .pause-icon { display: block; }
+    .music-caption { color: var(--muted); font-size: 10px; line-height: 1.25; text-align: right; white-space: nowrap; }
     .hero {
       min-height: 430px;
       position: relative;
@@ -153,7 +159,9 @@
     @media (min-width: 900px) { .route-track { grid-auto-columns: calc((100% - 54px) / 4); overflow-x: visible; } }
     @media (max-width: 760px) {
       .topbar { height: 62px; }
-      .top-note { font-size: 10px; }
+      .music-widget { gap: 3px; }
+      .music-toggle { width: 28px; height: 28px; }
+      .music-caption { font-size: 9px; }
       .hero { min-height: unset; grid-template-columns: 1fr; gap: 0; padding: 56px 27px 0; }
       .hero-copy { padding: 0 0 15px; }
       .hero-copy p { font-size: 16px; }
@@ -185,7 +193,13 @@
       <a class="brand" href="#top" aria-label="返回首页">
         <span class="brand-mark">邓</span><span class="brand-name">邓绮柔</span>
       </a>
-      <span class="top-note">个人简历 · 作品集</span>
+      <div class="music-widget">
+        <button class="music-toggle" id="musicToggle" type="button" aria-label="暂停背景音乐" aria-pressed="true" title="暂停背景音乐">
+          <svg class="play-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M6 3.8v12.4L16 10 6 3.8Z" fill="currentColor"/></svg>
+          <svg class="pause-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M6 4.5h3v11H6zM12 4.5h3v11h-3z" fill="currentColor"/></svg>
+        </button>
+        <span class="music-caption">Shine Through—邓绮柔（SUNO制作）</span>
+      </div>
     </header>
     <main id="top">
       <section class="hero" aria-labelledby="heroTitle">
@@ -256,6 +270,7 @@
     </main>
   </section>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <audio id="backgroundMusic" src="Shine Through.mp3" preload="auto" loop autoplay></audio>
   <script>
     // Resume and portfolio details transcribed from the supplied PDFs.
     const journey = [
@@ -280,7 +295,7 @@
         items: [
           { title: "EcoProof 产品及品牌设计", organization: "硕士课程项目", period: "2026", description: "聚焦未来趋势，当环保进入证据时代，品牌该如何自处。", url: "https://www.kdocs.cn/l/cqY8aADp96xj?f=301", linkLabel: "查看展示" },
           { title: "微博“小镇青年”话题数据研究", organization: "课程项目 · 4 人团队组长", period: "2025.03", description: "统筹数据采集、分析与报告撰写，研究 2013.02—2025.03 的微博讨论。结合 LDA 主题模型、词频和情绪分析，归纳创业、电影、县城发展、消费四类主题，制作 26 组可视化图表并独立撰写研究报告。", url: "https://www.kdocs.cn/l/cpTLdjeXGuqw?f=301", linkLabel: "查看报告" },
-          { title: "《朝圣》", organization: "短片 · 导演、编剧", period: "2025.08 · 片长 8 分 52 秒", description: "围绕一次从“虚假徒步”走向真实旅程的川西高原故事，完成短片导演与编剧工作。", url: "https://youtu.be/RTl8vMJb4sA", linkLabel: "观看短片" },
+          { title: "《朝圣》", organization: "短片 · 导演、编剧", period: "2025.08 · 片长 8 分 52 秒", description: "围绕一次从“虚假徒步”走向真实旅程的川西高原故事，完成短片导演与编剧工作。", url: "https://www.bilibili.com/video/BV1i71Xz6EDY/?share_source=copy_web&vd_source=dccd71f44574bb71077badacc1e77e60", linkLabel: "观看短片" },
           { title: "纪实摄影项目《决定性瞬间》", organization: "校级重点项目 · 主创", period: "本科期间", description: "参与纪实摄影创作，作品获摄影组二等奖、三等奖。" }
         ]
       },
@@ -288,7 +303,7 @@
         id: "portfolio", title: "作品集", short: "短片、节目内容与学生时期作品，沿着链接继续观看。", intro: "点击按钮可打开个人完整作品，以及公开发布的短片和新媒体作品。",
         items: [
           { title: "个人作品集网站", organization: "作品总览", description: "新媒体运营合集", url: "https://www.kdocs.cn/l/cpnaFk7g3c0C?f=301", linkLabel: "浏览作品集" },
-          { title: "《朝圣》", organization: "短片 · 导演、编剧", period: "2025", description: "一段从策划直播到踏上真实旅程的川西高原故事。", url: "https://youtu.be/RTl8vMJb4sA", linkLabel: "观看短片" },
+          { title: "《朝圣》", organization: "短片 · 导演、编剧", period: "2025", description: "一段从策划直播到踏上真实旅程的川西高原故事。", url: "https://www.bilibili.com/video/BV1i71Xz6EDY/?share_source=copy_web&vd_source=dccd71f44574bb71077badacc1e77e60", linkLabel: "观看短片" },
           { title: "《竹编情》", organization: "学生时期作品 · AIGC 音乐视频 · 规划、音乐创作", period: "2024.10 · 片长 2 分 28 秒", description: "以动画呈现传统竹编工艺的历史演变，以及竹文化融入日常生活的方式。", url: "https://www.bilibili.com/zh-Hans/video/BV1pt19zXEHV/?share_source=copy_web&vd_source=dccd71f44574bb71077badacc1e77e60", linkLabel: "观看短片" },
           { title: "《古韵新声》", organization: "本科毕设 · 纪录片 · 策划、摄影指导", period: "2023.09 · 片长 9 分 33 秒", description: "记录古琴演奏者的日常、授课与演出，介绍古琴演奏方法。", url: "https://www.bilibili.com/zh-Hans/video/BV1ic19z3EsR/?share_source=copy_web&vd_source=dccd71f44574bb71077badacc1e77e60", linkLabel: "观看短片" },
           { title: "学生时期作品合集", organization: "学生时期作品", period: "百度网盘 · 提取码 9REr", description: "学生时期完成的作品合集。", url: "https://pan.baidu.com/s/1nuUVFQOMgu-CDrtlOAltOQ?pwd=9REr", linkLabel: "打开作品合集" },
@@ -307,6 +322,8 @@
     const detailView = document.getElementById("detailView");
     const homeView = document.getElementById("homeView");
     const toast = document.getElementById("toast");
+    const backgroundMusic = document.getElementById("backgroundMusic");
+    const musicToggle = document.getElementById("musicToggle");
     let activeIndex = 0;
     let toastTimer;
     let previousFocus;
@@ -428,6 +445,24 @@
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => toast.classList.remove("show"), 2800);
     }
+    function syncMusicControl() {
+      const isPlaying = !backgroundMusic.paused;
+      musicToggle.setAttribute("aria-pressed", String(isPlaying));
+      musicToggle.setAttribute("aria-label", isPlaying ? "暂停背景音乐" : "播放背景音乐");
+      musicToggle.title = isPlaying ? "暂停背景音乐" : "播放背景音乐";
+    }
+    musicToggle.addEventListener("click", async () => {
+      if (backgroundMusic.paused) {
+        try { await backgroundMusic.play(); }
+        catch { showToast("音频暂时无法播放，请检查本地音频文件。"); }
+      } else {
+        backgroundMusic.pause();
+      }
+      syncMusicControl();
+    });
+    backgroundMusic.addEventListener("play", syncMusicControl);
+    backgroundMusic.addEventListener("pause", syncMusicControl);
+    backgroundMusic.play().then(syncMusicControl).catch(syncMusicControl);
     setStation(0, false);
   </script>
 </body>
